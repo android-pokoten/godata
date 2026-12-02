@@ -53,24 +53,22 @@ individuals = df_charge1.merge(
 )
 individuals["charge2_type_ja"] = individuals["charge2_type"].map(TYPE_JA)
 
-
-# サブタブ表示
+# タブグループ表示
 def render_cup_filter():
     tabs = {
+        "[リージョン]": render_region_group,
+        "[季節]": render_season_group,
+        "[タイプ]": render_type_group,
         "かけじくカップ": render_kakejiku_filter,
-        "カントーカップ": render_kanto_filter, 
-        "サマーカップ": render_summer_filter,
         "自然界カップ": render_nature_filter,
-        "進化カップ": render_evolve_filter,
         "ジャングルカップ": render_jungle_filter,
-        "でんきカップ": render_electro_filter,
-        "春カップ": render_spring_filter, 
         "ファンタジーカップ": render_fantasy_filter,
         "陽光カップ": render_sunshine_filter,
-        "レトロカップ": render_retro_filter,
         "闘争心カップ": render_fighter_filter,
-        "4色カップ": render_colored_filter,
-        "ハロウィンカップ": render_Halloween_filter,
+        "硬貨カップ": render_coin_filter,
+        "ラブラブカップ": render_love2_filter,
+        "進化カップ": render_evolve_filter,
+        "レトロカップ": render_retro_filter,
     }
 
     tab_objects = st.tabs(list(tabs.keys()))
@@ -79,6 +77,46 @@ def render_cup_filter():
         with tab_obj:
             func()
 
+# サブタブ表示
+def render_region_group():
+    tabs = {
+        "カントーカップ": render_kanto_filter, 
+    }
+
+    tab_objects = st.tabs(list(tabs.keys()))
+
+    for tab_obj, (name, func) in zip(tab_objects, tabs.items()):
+        with tab_obj:
+            func()
+
+# サブタブ表示
+def render_season_group():
+    tabs = {
+        "春カップ": render_spring_filter, 
+        "サマーカップ": render_summer_filter,
+        "ハロウィンカップ": render_Halloween_filter,
+        "ホリデーカップ": render_holiday_filter,
+    }
+
+    tab_objects = st.tabs(list(tabs.keys()))
+
+    for tab_obj, (name, func) in zip(tab_objects, tabs.items()):
+        with tab_obj:
+            func()
+
+# サブタブ表示
+def render_type_group():
+    tabs = {
+        "でんきカップ": render_electro_filter,
+        "かくとうカップ": render_fighting_filter,
+        "4色カップ": render_colored_filter,
+    }
+
+    tab_objects = st.tabs(list(tabs.keys()))
+
+    for tab_obj, (name, func) in zip(tab_objects, tabs.items()):
+        with tab_obj:
+            func()
 
 def cup_filter_common(target_types, banned_types, banned_sp, dex_numbers):
     species = load_species()
@@ -731,6 +769,172 @@ def render_Halloween_filter():
     st.subheader("出場可能な手持ち一覧")
     # フィルター
     ivs = filter_type_common("halloween", target_individuals, all_types, all_move_types)
+
+    st.dataframe(ivs[[
+        "individual_id",
+        "is_shadow", "is_purified", "CP", "SCP", "HP",
+        "type1_ja", "type2_ja",
+        "fast_ja", "fast_type_ja", "charge1_ja", "charge1_type_ja", "charge2_ja", "charge2_type_ja"
+    ]].sort_values("individual_id"), width='stretch')
+
+# 硬貨カップ
+def render_coin_filter():
+    st.header("コインカップ出場可能ポケモン")
+
+    st.markdown("""
+    ### 🎃 コインカップ出場条件
+
+    - **CP1500 以下**
+    - **使用可能タイプ：**
+    - いわ / じめん / こおり / はがね
+    - **使用禁止タイプ：**
+    - (なし)
+    - **使用不可**
+    - (なし)
+    """)
+
+    # カップ対象タイプ
+    target_types = ["rock", "ground", "ice", "steel"]
+
+    # 出場不可タイプ
+    banned_type = []
+
+    # 使用不可
+    banned_ids = []
+
+    # 図鑑番号
+    dex_numbers = []
+
+    target_individuals, all_types, all_move_types = cup_filter_common(target_types, banned_type, banned_ids, dex_numbers)
+
+    st.subheader("出場可能な手持ち一覧")
+    # フィルター
+    ivs = filter_type_common("coin", target_individuals, all_types, all_move_types)
+
+    st.dataframe(ivs[[
+        "individual_id",
+        "is_shadow", "is_purified", "CP", "SCP", "HP",
+        "type1_ja", "type2_ja",
+        "fast_ja", "fast_type_ja", "charge1_ja", "charge1_type_ja", "charge2_ja", "charge2_type_ja"
+    ]].sort_values("individual_id"), width='stretch')
+
+# ホリデーカップ
+def render_holiday_filter():
+    st.header("ホリデーカップ出場可能ポケモン")
+
+    st.markdown("""
+    ### 💤 ホリデーカップ出場条件
+
+    - **CP1500 以下**
+    - **使用可能タイプ：**
+    - ノーマル / くさ / でんき / ひこう / こおり / ゴースト
+    - **使用禁止タイプ：**
+    - (なし)
+    - **使用不可**
+    - (なし)
+    """)
+
+    # カップ対象タイプ
+    target_types = ["normal", "grass", "electric", "flying", "ice", "ghost"]
+
+    # 出場不可タイプ
+    banned_type = []
+
+    # 使用不可
+    banned_ids = []
+
+    # 図鑑番号
+    dex_numbers = []
+
+    target_individuals, all_types, all_move_types = cup_filter_common(target_types, banned_type, banned_ids, dex_numbers)
+
+    st.subheader("出場可能な手持ち一覧")
+    # フィルター
+    ivs = filter_type_common("holiday", target_individuals, all_types, all_move_types)
+
+    st.dataframe(ivs[[
+        "individual_id",
+        "is_shadow", "is_purified", "CP", "SCP", "HP",
+        "type1_ja", "type2_ja",
+        "fast_ja", "fast_type_ja", "charge1_ja", "charge1_type_ja", "charge2_ja", "charge2_type_ja"
+    ]].sort_values("individual_id"), width='stretch')
+
+# かくとうカップ
+def render_fighting_filter():
+    st.header("かくとうカップ出場可能ポケモン")
+
+    st.markdown("""
+    ### 👊 かくとうカップ出場条件
+
+    - **CP1500 以下**
+    - **使用可能タイプ：**
+    - かくとう
+    - **使用禁止タイプ：**
+    - ひこう / エスパー / ゴースト
+    - **使用不可**
+    - (なし)
+    """)
+
+    # カップ対象タイプ
+    target_types = ["fighting"]
+
+    # 出場不可タイプ
+    banned_type = ["flying", "psychic", "ghost"]
+
+    # 使用不可
+    banned_ids = []
+
+    # 図鑑番号
+    dex_numbers = []
+
+    target_individuals, all_types, all_move_types = cup_filter_common(target_types, banned_type, banned_ids, dex_numbers)
+
+    st.subheader("出場可能な手持ち一覧")
+    # フィルター
+    ivs = filter_type_common("fighting", target_individuals, all_types, all_move_types)
+
+    st.dataframe(ivs[[
+        "individual_id",
+        "is_shadow", "is_purified", "CP", "SCP", "HP",
+        "type1_ja", "type2_ja",
+        "fast_ja", "fast_type_ja", "charge1_ja", "charge1_type_ja", "charge2_ja", "charge2_type_ja"
+    ]].sort_values("individual_id"), width='stretch')
+
+
+# ラブラブカップ
+def render_love2_filter():
+    st.header("ラブラブカップ出場可能ポケモン")
+
+    st.markdown("""
+    ### ❤ ラブラブカップ出場条件
+
+    - **CP1500 以下**
+    - **赤またはピンク色のポケモン**
+    - **使用可能タイプ：**
+    - すべて
+    - **使用禁止タイプ：**
+    - (なし)
+    - **使用不可**
+    - (なし)
+    """)
+
+    # カップ対象タイプ
+    target_types = []
+
+    # 出場不可タイプ
+    banned_type = []
+
+    # 使用不可
+    banned_ids = []
+
+    # 図鑑番号
+    dex_numbers = []
+
+    target_individuals, all_types, all_move_types = cup_filter_common(target_types, banned_type, banned_ids, dex_numbers)
+
+    st.subheader("出場可能な手持ち一覧")
+    # フィルター
+    ivs = filter_type_common("love2", target_individuals, all_types, all_move_types)
 
     st.dataframe(ivs[[
         "individual_id",

@@ -3,6 +3,7 @@ import pandas as pd
 
 from core.header import render_header
 from core.loader import load_species, load_individuals, load_moves, load_opponents
+from core.season import SEASON_NAME
 
 from tabs.edit import render_editer
 
@@ -69,7 +70,7 @@ def battle_log_tab():
 
     with left:
         # --- シーズン（最終行を初期値に） ---
-        season_list = list(range(20, 29))
+        season_list = list(SEASON_NAME.keys())
         season = st.selectbox("シーズン", season_list, index=season_list.index(default_season))
 
     with center:
@@ -194,7 +195,6 @@ def battle_log_tab():
 def analyse_log_tab():
     from datetime import datetime
     import os
-    from core.season import SEASON_NAME
 
     st.header("バトルログ分析")
 

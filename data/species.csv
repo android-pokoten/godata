@@ -1754,7 +1754,7 @@ wimpod,コソクムシ,bug,water,67,74,93,"struggle_bug_fast","bug_buzz",,,,GOLI
 golisopod,グソクムシャ,bug,water,218,226,181,"fury_cutter_fast,metal_claw_fast,waterfall_fast,shadow_claw_fast","x_scissor,aqua_jet,aerial_ace,liquidation,razor_shell",,,,golisopod_mega,WIMPOD,,768.0,
 sandygast,スナバァ,ghost,ground,120,118,146,"astonish_fast,mud_shot_fast,sand_attack_fast","sand_tomb,shadow_ball,earth_power,scorching_sands",,,,PALOSSAND,,,769.0,
 palossand,シロデスナ,ghost,ground,178,178,198,"astonish_fast,mud_shot_fast,sand_attack_fast","sand_tomb,shadow_ball,earth_power,scorching_sands,chilling_water",,,,,SANDYGAST,,770.0,
-pyukumuku,ナマコブシ,water,,97,224,146,"counter_fast",mirror_coat,,,,,,,771.0,
+pyukumuku,ナマコブシ,water,,97,224,146,"counter_fast,soak",mirror_coat,,,,,,,771.0,
 type_null,タイプ・ヌル,normal,,184,184,216,"tackle_fast,take_down_fast","tri_attack,iron_head,aerial_ace",,,,SILVALLY,,,772.0,
 silvally,シルヴァディ,normal,,198,198,216,"tackle_fast,take_down_fast,bite_fast","tri_attack,iron_head,aerial_ace,x_scissor",,,,,TYPE_NULL,,773.0,
 silvally_bug,シルヴァディ,bug,,198,198,216,"tackle_fast,take_down_fast,bite_fast","tri_attack,iron_head,aerial_ace,x_scissor",silvally_bug,,,,,,773.0,
@@ -2108,10 +2108,10 @@ beedrill_mega,メガスピアー,bug,poison,303,148,163,"infestation_fast,poison
 pidgeot_mega,メガピジョット,normal,flying,280,175,195,"air_slash_fast,steel_wing_fast,dragon_breath_fast","hurricane,aerial_ace,brave_bird,feather_dance,heat_wave",,"wing_attack_fast,gust_fast",air_cutter,,pidgeot,1.0,90018.0,
 raichu_mega_x,メガライチュウX,electric,,277,203,155,"volt_switch_fast,spark_fast,charm_fast,thunder_shock_fast","brick_break,thunder_punch,wild_charge,skull_bash,trailblaze,surf,volt_tackle",,,thunder,,raichu,1.0,90026.0,volt_tackle+
 raichu_mega_y,メガライチュウY,electric,,339,157,155,"volt_switch_fast,spark_fast,charm_fast,thunder_shock_fast","brick_break,thunder_punch,wild_charge,skull_bash,trailblaze,surf,volt_tackle",,,thunder,,raichu,1.0,90026.0,zap_cannon+
-clefable_mega,メガピクシー,fairy,flying,253,205,216,"charge_beam_fast,zen_headbutt_fast,charm_fast,fairy_wind_fast","dazzling_gleam,psychic,moonblast,meteor_mash,swift,draining_kiss",,"pound_fast",,,clefable,1.0,90036.0,
+clefable_mega,メガピクシー,fairy,flying,253,205,216,"charge_beam_fast,zen_headbutt_fast,charm_fast,fairy_wind_fast","dazzling_gleam,psychic,moonblast,meteor_mash,swift,draining_kiss",,"pound_fast",,,clefable,1.0,90036.0,moonblast+
 alakazam_mega,メガフーディン,psychic,,367,193,146,"psycho_cut_fast,confusion_fast","futuresight,focus_blast,shadow_ball,fire_punch",,counter_fast,"dazzling_gleam,psychic",,alakazam,1.0,90065.0,
 victreebel_mega,メガウツボット,grass,poison,265,181,190,"razor_leaf_fast,acid_fast,sucker_punch_fast","leaf_blade,sludge_bomb,solar_beam,leaf_tornado,acid_spray",,magical_leaf_fast,,,victreebel,1.0,90071.0,acid_spray+
-slowbro_mega,メガヤドラン,water,psychic,224,259,216,"water_gun_fast,confusion_fast","water_pulse,psychic,ice_beam,scald,drain_punch",,,surf,,slowbro,1.0,90080.0,
+slowbro_mega,メガヤドラン,water,psychic,224,259,216,"water_gun_fast,confusion_fast","water_pulse,psychic,ice_beam,scald,drain_punch",,,surf,,slowbro,1.0,90080.0,chilling_water+
 gengar_mega,メガゲンガー,ghost,poison,349,199,155,"sucker_punch_fast,hex_fast,shadow_claw_fast","shadow_ball,focus_blast,sludge_bomb,drain_punch",,lick_fast,"sludge_wave,dark_pulse,psychic,shadow_punch",,gengar,1.0,90094.0,
 kangaskhan_mega,メガガルーラ,normal,,246,210,233,"mud_slap_fast,low_kick_fast","crunch,earthquake,outrage,power_up_punch",,,"brick_break,stomp",,kangaskhan,1.0,90115.0,
 starmie_mega,メガスターミー,water,psychic,276,229,155,"hidden_power_fast,water_gun_fast,psywave_fast","hydro_pump,power_gem,psychic,thunder,ice_beam,psybeam,surf,aqua_jet",,tackle_fast,,,starmie,1.0,90121.0,liquidation+

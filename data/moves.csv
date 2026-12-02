@@ -64,6 +64,7 @@ disarming_voice,チャームボイス,fairy,charge,70.0,-45,
 draining_kiss,ドレインキッス,fairy,charge,80,-55,
 dazzling_gleam,マジカルシャイン,fairy,charge,90.0,-55,
 moonblast,ムーンフォース,fairy,charge,90,-50,
+moonblast+,ムーンフォース+,fairy,charge,80,-50,
 play_rough,じゃれつく,fairy,charge,90.0,-60,
 natures_madness,しぜんのいかり,fairy,charge,80.0,-50,
 charm_fast,あまえる,fairy,fast,12,8,3
@@ -330,6 +331,7 @@ liquidation+,アクアブレイク+,water,charge,55,-40,
 sparkling_aria,うたかたのアリア,water,charge,80.0,-45,
 aqua_step,アクアステップ,water,charge,55.0,-40,
 chilling_water,ひやみず,water,charge,60.0,-45,
+chilling_water+,ひやみず+,water,charge,45,-40,
 water_gun_fast,みずでっぽう,water,fast,3.0,3,1
 splash_fast,はねる,water,fast,0.0,12,4
 water_gun_fast_blastoise,water_gun_fast_blastoise,water,fast,6.0,4,1.0
@@ -341,3 +343,4 @@ snipe_shot,ねらいうち,water,charge,65,-35,
 plasma_fists,プラズマフィスト,electric,charge,60,-35,
 dive,ダイビング,water,charge,50,-40,
 kowtow_cleave,ドゲザン,dark,charge,75,-40,
+soak,みずびたし,water,fast,6,8,2

@@ -9,6 +9,7 @@ from core.loader import load_species, load_moves, load_individuals, load_opponen
 SEASON_COMMITS = {
     "S26 -> S27": "6012742ffe4b0e0024ec8340785e299f1f72bdea",
     "S27 -> S28": "d693dc7c6f22d9b8e22184c5c62eadcf0cb2d2db",
+    "S28 -> S29": "fa806cf2baf365ac5a1a6343be7df842e74bca04",
 }
 
 def parse_move_changes(diff_text):
@@ -192,11 +193,18 @@ def build_added_moves(species_df, added_moves_dict):
     return pd.DataFrame(rows)
 
 # Git の差分を取得
+@st.cache_data(ttl=3600)
 def get_git_diff(commit, filename):
-    info = requests.get(
+    response = requests.get(
         f"https://api.github.com/repos/android-pokoten/godata/commits/{commit}"
-    ).json()
+    )
     
+    if response.status_code != 200:
+        st.write(response.text)
+        return None
+
+    info = response.json()
+
     parent = info["parents"][0]["sha"]
     
     compare = requests.get(
