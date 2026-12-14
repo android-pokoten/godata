@@ -341,28 +341,12 @@ def battle_log_viewer_tab():
         "result", "comment"
     ]
 
-    st.subheader("バトルログ一覧")
-    st.dataframe(
-        df_filtered[display_cols],
-        column_config={
-            "opp1": "相手1",
-            "opp2": "相手2",
-            "opp3": "相手3",
-        })
-
-    left, center, right = st.columns(3)
+    # 相手ポケモンのリスト＆フィルター
+    left,  right = st.columns(2)
+    total = len(df_filtered)
 
     with left:
-        st.subheader("勝率")
-
-        total = len(df_filtered)
-        wins = (df_filtered["result"] == "Win").sum()
-        win_rates = wins / total * 100 if total > 0 else 0
-
-        st.write(f"試合数: {total} / 勝率: {win_rates:.1f}%")
-
-    with center:
-        st.subheader("相手の初手ポケモン")
+        st.write("相手の初手ポケモン")
 
         # 初手ごとの出現数
         opp1_counts = df_filtered["opp1"].value_counts()
@@ -378,12 +362,28 @@ def battle_log_viewer_tab():
             "出現数": opp1_counts,
             "割合(%)": opp1_rate,
             "勝率(%)": opp1_winrate
-        })
+        }).rename_axis("ポケモン")
 
-        st.dataframe(df_opp1)
+        df_opp1 = df_opp1.sort_values(
+            by="出現数",
+            ascending=False
+        )
+
+        opp_opp1 = st.dataframe(
+            df_opp1,
+            height = 250,
+            selection_mode = "single-row",
+            on_select = "rerun"
+            )
+
+        if opp_opp1.selection.rows:
+            selected_idx = opp_opp1.selection.rows[0]
+            selected_row_opp1 = df_opp1.index[selected_idx]
+        else:
+            selected_row_opp1 = None
 
     with right:
-        st.subheader("相手の全ポケモン")
+        st.write("相手の全ポケモン")
 
         # 3列を縦に並べる
         all_opps = pd.concat([
@@ -399,7 +399,8 @@ def battle_log_viewer_tab():
         opp_counts = all_opps.value_counts()
 
         # ポケモンごとの出現割合
-        opp_rate = (opp_counts / len(all_opps) * 100).round(1)
+        #opp_rate = (opp_counts / len(all_opps) * 100).round(1)
+        opp_rate = (opp_counts / total * 100).round(1)
 
         # 勝ち数（勝った試合の opp1〜3 を縦に並べる）
         all_opps_win = pd.concat([
@@ -417,9 +418,65 @@ def battle_log_viewer_tab():
             "出現数": opp_counts,
             "割合(%)": opp_rate,
             "勝率(%)": opp_winrate
-        })
+        }).rename_axis("ポケモン")
 
-        st.dataframe(df_opp_all)
+        df_opp_all = df_opp_all.sort_values(
+            by="出現数",
+            ascending=False
+        )
+
+        opp_all = st.dataframe(
+            df_opp_all,
+            height = 250,
+            selection_mode = "single-row",
+            on_select = "rerun"
+            )
+
+        if opp_all.selection.rows:
+            selected_idx = opp_all.selection.rows[0]
+            selected_row_all = df_opp_all.index[selected_idx]
+        else:
+            selected_row_all = None
+
+    # ポケモンでフィルター
+    if selected_row_opp1 is not None:
+        df_filtered = df_filtered[
+            (df_filtered["opp1"] == selected_row_opp1)
+        ]
+
+    if selected_row_all is not None:
+        df_filtered = df_filtered[
+            (df_filtered["opp1"] == selected_row_all) |
+            (df_filtered["opp2"] == selected_row_all) |
+            (df_filtered["opp3"] == selected_row_all) 
+        ]
+
+    # ログ一覧
+    #st.subheader("勝率")
+
+    total = len(df_filtered)
+    wins = (df_filtered["result"] == "Win").sum()
+    win_rates = wins / total * 100 if total > 0 else 0
+
+    #st.write(f"試合数: {total} / 勝率: {win_rates:.1f}%")
+
+    st.subheader(f"バトルログ一覧 [試合数: {total} / 勝率: {win_rates:.1f}%]")
+    def highlight_opps(val):
+        if val == selected_row_all or val == selected_row_opp1:
+            return "background-color: #ffcccc"
+        return ""
+
+    styled_df = df_filtered[display_cols].style.map(
+        highlight_opps,
+        subset=["opp1", "opp2", "opp3"]
+    )
+    st.dataframe(
+        styled_df,
+        column_config={
+            "opp1": "相手1",
+            "opp2": "相手2",
+            "opp3": "相手3",
+        })
 
 # バトルログ修正
 def edit_log_tab():
