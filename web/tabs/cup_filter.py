@@ -65,7 +65,7 @@ def render_cup_filter():
         "ファンタジーカップ": render_fantasy_filter,
         "陽光カップ": render_sunshine_filter,
         "闘争心カップ": render_fighter_filter,
-        "硬貨カップ": render_coin_filter,
+        "硬質カップ": render_coin_filter,
         "ラブラブカップ": render_love2_filter,
         "進化カップ": render_evolve_filter,
         "レトロカップ": render_retro_filter,
@@ -779,10 +779,10 @@ def render_Halloween_filter():
 
 # 硬貨カップ
 def render_coin_filter():
-    st.header("コインカップ出場可能ポケモン")
+    st.header("硬質カップ出場可能ポケモン")
 
     st.markdown("""
-    ### 🎃 コインカップ出場条件
+    ### 🪨 硬質カップ出場条件
 
     - **CP1500 以下**
     - **使用可能タイプ：**
