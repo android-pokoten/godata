@@ -1,3 +1,54 @@
+# バフ、デバフのテキスト生成
+def make_buff_text(row):
+    import pandas as pd
+
+    target = row.get("buff_target")
+    atk = row.get("buff_atk")
+    deff = row.get("buff_def")
+    chance = row.get("buff_probability")
+
+    if pd.isna(target) or chance == 0:
+        return ""
+    
+    effects = []
+    good = False
+
+    if atk > 0:
+        #effects.append(f"攻撃{atk}段階アップ")
+        effects.append(f"攻△{atk}")
+        if target == "self":
+            good = True
+    elif atk < 0:
+        #effects.append(f"攻撃{abs(atk)}段階ダウン")
+        effects.append(f"攻▼{abs(atk)}")
+        if target == "oppo":
+            good = True
+
+    if deff > 0:
+        #effects.append(f"防御{deff}段階アップ")
+        effects.append(f"防△{deff}")
+        if target == "self":
+            good = True
+    elif deff < 0:
+        #effects.append(f"攻撃{abs(deff)}段階ダウン")
+        effects.append(f"攻▼{abs(deff)}")
+        if target == "oppo":
+            good = True
+
+    if not effects:
+        return ""
+
+    #who = "自分" if target == "self" else "相手"
+    who = "自" if target == "self" else "相"
+    icon = "✅" if good else "❗"
+
+    percent = chance * 100
+    if percent.is_integer():
+        percent = int(percent)
+
+    #return f"{percent}% で{who}の{'・'.join(effects)}"
+    return f"{icon}{who}:{'・'.join(effects)} ({percent}%)"
+
 # ノーマルわざの一覧を作る
 '''
 input: sp > 辞書、species.csv データの1行
@@ -81,6 +132,12 @@ def calc_chargemove_list(sp):
     # わざのタイプの type 列を日本語名にする
     charge_moves["type"] = charge_moves["type"].apply(lambda x: TYPE_JA.get(x, x))
 
+    # バフ、デバフテキスト列を追加
+    charge_moves["effect"] = charge_moves.apply(
+        make_buff_text,
+        axis=1
+    )
+
     return charge_moves
 
 # メガシンカわざの一覧を作る
@@ -120,6 +177,12 @@ def calc_megamove_list(sp):
 
     # ツールチップを追加
     charge_moves["text"] = f"ダメージ: {charge_moves["power_stab"].iloc[0]} / エネルギー: {charge_moves["energy"].iloc[0]} / DPE: {charge_moves["dpe"].iloc[0]}"
+
+    # バフ、デバフテキスト列を追加
+    charge_moves["effect"] = charge_moves.apply(
+        make_buff_text,
+        axis=1
+    )
 
     return charge_moves
 

@@ -172,6 +172,7 @@ def render_detail():
         "power_stab",
         "energy",
         "dpe",
+        "effect",
         "一致",
         ]].style.apply(lambda row: highlight_legacy(row), axis=1)
         .apply(highlight_stab, axis=1)
@@ -196,6 +197,7 @@ def render_detail():
             "power_stab",
             "energy",
             "dpe",
+            "effect",
             "一致",
             ]].style.apply(lambda row: highlight_legacy(row), axis=1)
             .apply(highlight_stab, axis=1)
