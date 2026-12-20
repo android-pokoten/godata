@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokotenote-data-viewer-v20261215';
+const CACHE_NAME = 'pokotenote-data-viewer-v20261220';
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

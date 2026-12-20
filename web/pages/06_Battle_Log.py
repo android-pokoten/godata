@@ -160,7 +160,7 @@ def battle_log_tab():
     result = st.radio("結果", ["Win", "Lose", "Draw"], horizontal=True)
 
     # --- コメント（任意） ---
-    comment = st.text_area("コメント（任意・100文字まで）", max_chars=100)
+    comment = st.text_area("コメント（任意・200文字まで）", max_chars=200)
     # 改行を削除して1行にまとめる
     comment = "".join(comment.splitlines())
 
@@ -232,7 +232,17 @@ def analyse_log_tab():
     season_stats["シーズン名"] = season_stats.index.map(SEASON_NAME)
     season_stats = season_stats[["シーズン名", "試合数", "勝率"]]
 
-    st.table(season_stats)
+    df_season_stats = st.dataframe(
+        season_stats,
+        selection_mode = "single-row",
+        on_select = "rerun"
+        )
+
+    if df_season_stats.selection.rows:
+        # シーズンを選択したときはデータを抽出
+        selected_idx = df_season_stats.selection.rows[0]
+        selected_season = season_stats.index[selected_idx]
+        df = df[df["season"] == selected_season]
 
     st.subheader("カップ別勝率")
 
@@ -244,15 +254,22 @@ def analyse_log_tab():
 
     cup_stats["勝率"] = (cup_stats["勝率"] * 100).round(1).astype(str) + "%"
 
-    st.table(cup_stats)
+    df_cup_stats = st.dataframe(
+        cup_stats,
+        selection_mode = "single-row",
+        on_select = "rerun"
+        )
+
+    if df_cup_stats.selection.rows:
+        # シーズンを選択したときはデータを抽出
+        selected_idx = df_cup_stats.selection.rows[0]
+        selected_season = cup_stats.index[selected_idx]
+        df = df[df["cup"] == selected_season]
 
     st.subheader("自分のパーティ別勝率")
 
-    # パーティをタプル化（順番も保持）
-    df["party"] = df.apply(lambda x: (x["my1"], x["my2"], x["my3"]), axis=1)
-
     party_stats = (
-        df.groupby("party")["score"]
+        df.groupby(["my1", "my2", "my3"])["score"]
         .agg(["count", "mean"])
         .rename(columns={"count": "試合数", "mean": "勝率"})
     )
