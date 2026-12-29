@@ -199,6 +199,7 @@ mud_slap_fast,どろかけ,ground,fast,11.0,10,3,,,,
 sand_attack_fast,すなかけ,ground,fast,2.0,4,1,,,,
 ice_punch,れいとうパンチ,ice,charge,60.0,-40,,,,,
 ice_beam,れいとうビーム,ice,charge,90.0,-55,,,,,
+ice_beam+,れいとうビーム+,ice,charge,80,-50,,,,,
 blizzard,ふぶき,ice,charge,140.0,-75,,,,,
 icy_wind,こごえるかぜ,ice,charge,60.0,-45,,oppo,-1,,1
 aurora_beam,オーロラビーム,ice,charge,80.0,-60,,,,,
