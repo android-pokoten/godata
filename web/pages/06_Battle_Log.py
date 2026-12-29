@@ -156,13 +156,13 @@ def battle_log_tab():
     opp2 = to_species_id(opp2_label)
     opp3 = to_species_id(opp3_label)
 
-    # --- 勝敗 ---
-    result = st.radio("結果", ["Win", "Lose", "Draw"], horizontal=True)
-
     # --- コメント（任意） ---
     comment = st.text_area("コメント（任意・200文字まで）", max_chars=200)
     # 改行を削除して1行にまとめる
     comment = "".join(comment.splitlines())
+
+    # --- 勝敗 ---
+    result = st.radio("結果", ["Win", "Lose", "Draw"], horizontal=True)
 
     # --- 保存処理 ---
     if st.button("ログを保存"):
@@ -460,6 +460,52 @@ def battle_log_viewer_tab():
         df_filtered = df_filtered[
             (df_filtered["opp1"] == selected_row_opp1)
         ]
+
+        # 裏のポケモンを縦に結合
+        back_opps = pd.concat([
+            df_filtered["opp2"],
+            df_filtered["opp3"]
+        ])
+        # 未登録を除外
+        back_opps = back_opps.dropna()
+        back_opps = back_opps[back_opps != ""]
+        # 出現数
+        back_counts = back_opps.value_counts()
+        # 出現率
+        total = len(df_filtered)
+        back_rates = (
+            back_counts / total * 100
+        ).round(1)
+        # Dataframe作成
+        df_back = pd.DataFrame({
+            "出現数": back_counts,
+            "出現率(%)": back_rates
+        }).rename_axis("ポケモン")
+        # 出現数淳
+        df_back = df_back.sort_values(
+            by="出現数",
+            ascending=False
+        )
+
+        st.write("裏にいるポケモン")
+        opp_backs = st.dataframe(
+            df_back,
+            height=250,
+            selection_mode = "single-row",
+            on_select = "rerun"
+        )
+
+        if opp_backs.selection.rows:
+            selected_idx = opp_backs.selection.rows[0]
+            selected_row_back = df_back.index[selected_idx]
+        else:
+            selected_row_back = None
+
+        if selected_row_back is not None:
+            df_filtered = df_filtered[
+                (df_filtered["opp2"] == selected_row_back) |
+                (df_filtered["opp3"] == selected_row_back) 
+            ]
 
     if selected_row_all is not None:
         df_filtered = df_filtered[
