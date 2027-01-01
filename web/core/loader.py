@@ -2,8 +2,18 @@ import os
 import shutil
 import pandas as pd
 
+from pathlib import Path
+
+# loader.py があるディレクトリ
+CORE_DIR = Path(__file__).resolve().parent
+# プロジェクトルート
+BASE_DIR = CORE_DIR.parent.parent
+# データディレクトリ
+DATA_DIR = BASE_DIR / "data"
+
 def load_species():
-    df = pd.read_csv("data/species.csv")
+    path = DATA_DIR / "species.csv"
+    df = pd.read_csv(path)
 
     # species_id の _normal 付きデータは除外する
     df = df[~df["species_id"].str.contains("_normal", case=False, na=False)]
@@ -15,11 +25,12 @@ def load_species():
     return df
 
 def load_moves():
-    return pd.read_csv("data/moves.csv")
+    path = DATA_DIR / "moves.csv"
+    return pd.read_csv(path)
 
 def load_individuals():
-    path = "data/individuals.csv"
-    temp_path = "data/tmp.individuals.csv"
+    path = DATA_DIR / "individuals.csv"
+    temp_path = DATA_DIR / "tmp.individuals.csv"
 
     if not os.path.exists(path):
         # データファイルが存在しない場合はテンプレートをコピーする
@@ -42,8 +53,8 @@ def load_individuals():
     return df
 
 def load_opponents():
-    path = "data/opponents.csv"
-    temp_path = "data/tmp.opponents.csv"
+    path = DATA_DIR / "opponents.csv"
+    temp_path = DATA_DIR / "tmp.opponents.csv"
 
     if not os.path.exists(path):
         # データファイルが存在しない場合はテンプレートをコピーする
